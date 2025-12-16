@@ -29,10 +29,15 @@ $sidebarContent = $menuBuilder->renderSidebar();
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium text-gray-900 truncate">
-                    <?php echo \Core\Auth::user()->name ?? 'Usuário'; ?>
+                    <?php
+                        $user = \Core\Auth::user();
+                        echo $user ? $user->name : 'Usuário';
+                    ?>
                 </p>
                 <p class="text-xs text-gray-500 truncate">
-                    <?php echo \Core\Auth::user()->email ?? 'user@kit360.com'; ?>
+                    <?php
+                        echo $user ? $user->email : 'user@kit360.com';
+                    ?>
                 </p>
             </div>
             <i class="ph ph-caret-down text-gray-400"></i>

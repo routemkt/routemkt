@@ -11,9 +11,9 @@ class Database {
 
     private function __construct() {
         $host = getenv('DB_HOST') ?: 'localhost';
-        $db   = getenv('DB_DATABASE') ?: 'kit360';
-        $user = getenv('DB_USERNAME') ?: 'root';
-        $pass = getenv('DB_PASSWORD') ?: '';
+        $db   = getenv('DB_DATABASE') ?: 'rodr5925_kit360_v1';
+        $user = getenv('DB_USERNAME') ?: 'rodr5925_routemkt';
+        $pass = getenv('DB_PASSWORD') ?: '!Quick589071';
         $charset = 'utf8mb4';
 
         $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
