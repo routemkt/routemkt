@@ -23,25 +23,27 @@ $sidebarContent = $menuBuilder->renderSidebar();
 
     <!-- User Profile Dropdown (Simplified) -->
     <div class="p-4 border-b border-gray-50">
-        <div class="flex items-center gap-3 p-2 rounded-lg bg-gray-50 border border-gray-100 cursor-pointer hover:bg-gray-100 transition-colors">
+        <a href="/profile.php" class="flex items-center gap-3 p-2 rounded-lg bg-gray-50 border border-gray-100 cursor-pointer hover:bg-gray-100 transition-colors no-underline">
             <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center overflow-hidden">
-                <i class="ph ph-user text-gray-500"></i>
+                <?php
+                    $user = \Core\Auth::user();
+                    if ($user && $user->avatar) {
+                        echo "<img src='{$user->avatar}' class='w-full h-full object-cover'>";
+                    } else {
+                        echo '<i class="ph ph-user text-gray-500"></i>';
+                    }
+                ?>
             </div>
             <div class="flex-1 min-w-0">
                 <p class="text-sm font-medium text-gray-900 truncate">
-                    <?php
-                        $user = \Core\Auth::user();
-                        echo $user ? $user->name : 'Usuário';
-                    ?>
+                    <?php echo $user ? $user->name : 'Usuário'; ?>
                 </p>
                 <p class="text-xs text-gray-500 truncate">
-                    <?php
-                        echo $user ? $user->email : 'user@kit360.com';
-                    ?>
+                    <?php echo $user ? $user->email : 'user@kit360.com'; ?>
                 </p>
             </div>
-            <i class="ph ph-caret-down text-gray-400"></i>
-        </div>
+            <i class="ph ph-gear text-gray-400"></i>
+        </a>
     </div>
 
     <!-- Navigation -->

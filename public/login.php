@@ -6,13 +6,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    // In a real app, validation and DB check here.
-    // For Phase 2 prototype, we trust the Auth::login mock.
-    if (\Core\Auth::login($email, $password)) {
-        header('Location: /index.php');
+    // Validation and DB check
+    $loginResult = \Core\Auth::login($email, $password);
+
+    if ($loginResult === true) {
+        if (\Core\Auth::isSuperAdmin()) {
+            header('Location: /admin/dashboard.php');
+        } else {
+            header('Location: /index.php');
+        }
         exit;
+    } elseif ($loginResult === 'tenant_inactive') {
+        $error = "Acesso bloqueado: Sua empresa está inativa ou suspensa. Contate o suporte.";
     } else {
-        $error = "Credenciais inválidas.";
+        $error = "E-mail ou senha incorretos.";
     }
 }
 
@@ -79,6 +86,13 @@ if (\Core\Auth::check()) {
         </div>
 
         <div class="card-glass p-8">
+            <?php if(isset($error)): ?>
+                <div class="bg-red-50 text-red-600 p-4 rounded-lg mb-6 border border-red-100 flex items-center gap-2">
+                    <i class="ph ph-warning-circle text-xl"></i>
+                    <span class="text-sm font-medium"><?php echo $error; ?></span>
+                </div>
+            <?php endif; ?>
+
             <form action="#" method="POST" class="space-y-6">
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-1">E-mail Corporativo</label>

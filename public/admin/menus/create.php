@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../src/Modules/Admin/MenuManager.php';
 
 use Modules\Admin\MenuManager;
 
-if (!\Core\Auth::check()) {
+if (!\Core\Auth::check() || !\Core\Auth::isSuperAdmin()) {
     header('Location: /login.php');
     exit;
 }

@@ -79,9 +79,11 @@ class MenuBuilder {
     private function generateHtml($items, $activeModules) {
         $html = '<nav class="space-y-1">';
 
+        $currentUri = $_SERVER['REQUEST_URI'] ?? '/';
+
         foreach ($items as $item) {
             $hasChildren = !empty($item['children']);
-            $isActive = false; // TODO: Logic to check against current URL $_SERVER['REQUEST_URI']
+            $isActive = ($item['route'] !== '#' && strpos($currentUri, $item['route']) === 0);
 
             // Determine Color
             $iconStyle = '';
