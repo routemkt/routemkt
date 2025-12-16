@@ -50,4 +50,31 @@ class Auth {
         $user = self::user();
         return $user ? $user->tenant_id : null;
     }
+
+    public static function hasModule($slug) {
+        $tenantId = self::tenantId();
+        if (!$tenantId) return false;
+
+        $db = Database::getInstance()->getConnection();
+        if (!$db) return false; // Fail safe
+
+        try {
+            $stmt = $db->prepare("
+                SELECT COUNT(*)
+                FROM tenant_modules tm
+                JOIN sys_modules sm ON tm.module_id = sm.id
+                WHERE tm.tenant_id = :tenant_id
+                AND sm.slug = :slug
+                AND tm.status = 'active'
+                AND (tm.expires_at IS NULL OR tm.expires_at > NOW())
+            ");
+            $stmt->execute([
+                'tenant_id' => $tenantId,
+                'slug' => $slug
+            ]);
+            return $stmt->fetchColumn() > 0;
+        } catch (\PDOException $e) {
+            return false;
+        }
+    }
 }

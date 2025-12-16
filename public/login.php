@@ -1,10 +1,25 @@
 <?php
 require_once __DIR__ . '/../src/Core/Auth.php';
 
-// If already logged in, redirect (Mock logic)
+// Handle Login Submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    // In a real app, validation and DB check here.
+    // For Phase 2 prototype, we trust the Auth::login mock.
+    if (\Core\Auth::login($email, $password)) {
+        header('Location: /index.php');
+        exit;
+    } else {
+        $error = "Credenciais inválidas.";
+    }
+}
+
+// If already logged in, redirect
 if (\Core\Auth::check()) {
-    // header('Location: /dashboard.php');
-    // exit;
+    header('Location: /index.php');
+    exit;
 }
 ?>
 <!DOCTYPE html>
